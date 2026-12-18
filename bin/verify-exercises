@@ -57,20 +57,51 @@ verify_exercise() {
     )
 }
 
+# Runs one exercise per CPU at a time, and prints each exercise's output in order once it finishes.
+verify_in_parallel() {
+    local jobs
+    local status
+
+    jobs=$(getconf _NPROCESSORS_ONLN)
+    log_dir=$(mktemp -d -t "exercism-verify-logs-XXXXX")
+    trap 'wait; rm -rf "${log_dir}"' EXIT
+    trap 'kill 0' INT    # background jobs ignore Ctrl-C, so stop them explicitly
+
+    for ((i = 0; i < count + jobs; i++)); do
+        if ((i >= jobs)); then
+            status=0
+            wait "${pids[i - jobs]}" || status=$?
+            cat "${log_dir}/$((i - jobs))"
+            ((status == 0)) || exit "${status}"
+        fi
+
+        if ((i < count)); then
+            verify_exercise "${exercise_dirs[i]}" > "${log_dir}/${i}" 2>&1 &
+            pids[i]=$!
+        fi
+    done
+}
+
 verify_exercises() {
     local exercise_slug
 
     exercise_slug="${1}"
 
     shopt -s nullglob
-    count=0
+    exercise_dirs=()
     for exercise_dir in ./exercises/{concept,practice}/${exercise_slug}/; do
         if [[ -d "${exercise_dir}" ]]; then
-            verify_exercise "${exercise_dir}"
-            ((++count))
+            exercise_dirs+=("${exercise_dir}")
         fi
     done
+    count=${#exercise_dirs[@]}
     ((count > 0)) || die 'no matching exercises found!'
+
+    if ((count == 1)); then
+        verify_exercise "${exercise_dirs[0]}"
+    else
+        verify_in_parallel
+    fi
 }
 
 exercise_slug="${1:-*}"
