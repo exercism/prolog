@@ -1,0 +1,11 @@
+{
+  "authors": ["Exercism"],
+  "files": {
+    "solution": ["family_queries.pl"],
+    "test": ["family_queries_tests.plt"],
+    "exemplar": [".meta/family_queries.exemplar.pl"]
+  },
+  "blurb": "Use family facts and a rule to discover relationships with Prolog queries.",
+  "source": "A small relational exercise about family relationships",
+  "source_url": "https://www.metalevel.at/prolog"
+}

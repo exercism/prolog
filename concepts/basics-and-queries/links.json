@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.swi-prolog.org/pldoc/man?section=quickstart",
+    "description": "SWI-Prolog Quick Start: facts, rules, and queries"
+  },
+  {
+    "url": "https://www.metalevel.at/prolog",
+    "description": "The Power of Prolog: logical foundations"
+  }
+]

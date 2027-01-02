@@ -3,7 +3,7 @@
   "slug": "prolog",
   "active": true,
   "status": {
-    "concept_exercises": false,
+    "concept_exercises": true,
     "test_runner": true,
     "representer": false,
     "analyzer": false
@@ -33,6 +33,16 @@
     ]
   },
   "exercises": {
+    "concept": [
+      {
+        "slug": "family-queries",
+        "name": "Family Queries",
+        "uuid": "6b943490-5305-42ec-b259-22c806a1087c",
+        "concepts": ["basics-and-queries"],
+        "prerequisites": [],
+        "status": "wip"
+      }
+    ],
     "practice": [
       {
         "slug": "hello-world",
@@ -930,6 +940,13 @@
       "rest-api"
     ]
   },
+  "concepts": [
+    {
+      "uuid": "dd9e3743-b69a-4da6-8a4c-ea164a51b768",
+      "slug": "basics-and-queries",
+      "name": "Basics and Queries"
+    }
+  ],
   "key_features": [
     {
       "title": "Compatible",
