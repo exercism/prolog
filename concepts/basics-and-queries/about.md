@@ -1,17 +1,49 @@
 # About
 
-## Clauses and predicates
+## Predicates and clauses
 
-A Prolog source file is a collection of clauses, each terminated by a period. A fact is a clause with no body, such as `parent(ada, ben).` It makes a relationship true. The predicate is identified by its name and arity: `parent/2` has two arguments. Argument positions have meaning chosen by the author.
+A Prolog program is made of **clauses**. Each clause ends with a period. A **predicate** describes a relationship between its arguments. Its name and **arity** (number of arguments) identify it: `parent/2` means the predicate named `parent` has two arguments. The author decides what each argument position represents.
 
-A rule has a head and a body separated by `:-`. The head describes a conclusion; the body gives conditions for it. In `grandparent(G, C) :- parent(G, P), parent(P, C).`, the comma is logical conjunction: both parent goals must succeed using compatible bindings.
+A **fact** is a clause that states a relationship, such as:
 
-## Queries and answers
+```prolog
+parent(ada, ben).
+```
 
-At the Prolog prompt, enter a goal followed by a period. A query containing variables asks Prolog to find bindings that make the goal true. Variable names begin with uppercase letters or `_`; atoms such as `ada` begin with lowercase letters. Variables are local to a clause or query. A variable appearing in two goals connects them through unification.
+This says that `ada` is a parent of `ben`. Facts with the same predicate name and arity are alternatives: if any one matches a query, that query can succeed.
 
-Prolog may find several solutions. After displaying one answer, ask for another to continue the search; when no further binding exists, the query is exhausted. An unsuccessful query has no solutions. Do not rely on answer order unless a task explicitly requires it.
+A **rule** defines a relationship in terms of other relationships. The part before `:-` is the **head** (what the rule defines); the part after it is the **body** (conditions that must hold):
 
-A relation can often be queried in different directions, but this depends on its clauses. In this introduction's simple family database, use the stated queries to explore known and unknown arguments. This material deliberately does not cover recursion or control of search.
+```prolog
+grandparent(Grandparent, Grandchild) :-
+    parent(Grandparent, Parent),
+    parent(Parent, Grandchild).
+```
 
-The track examples target SWI-Prolog. These clauses use standard Prolog syntax; implementation-specific facilities are not needed.
+The comma between body goals means **conjunction**: both goals must succeed. The repeated variable `Parent` links them, requiring the same person to satisfy both relationships.
+
+A fact or rule is called a **clause**. A predicate can be defined by one or more clauses.
+
+## Atoms and variables
+
+A **term** is a piece of data Prolog can reason about. An **atom** is a fixed symbolic value, often written as a lowercase name, such as `ada`. A **variable** begins with an uppercase letter or an underscore, such as `Child` or `_Person`; it stands for a value Prolog is trying to find. Thus `ada` is an atom, while `Ada` is a variable. In `parent(ada, Child)`, `parent` is the predicate name, and `ada` and `Child` are its arguments.
+
+Variable names are local to one clause or query. Reusing the same variable name there means the same value must fit each occurrence; different variable names can refer to different values. Variables are not mutable storage slots: Prolog finds values for them while matching facts, rules, and queries.
+
+## Queries, matching, and answers
+
+A **query** is a question given to Prolog at the prompt. It contains one or more **goals**—predicate calls Prolog tries to make true—and ends with a period. For example:
+
+```prolog
+?- parent(ada, Child).
+Child = ben ;
+Child = bea.
+```
+
+Here `Child` is a query variable. Prolog compares the query with facts and rules that can answer it. **Unification** is Prolog's matching process: it binds variables so corresponding arguments agree. A **binding** records the value matched to a variable. In the example, `parent(ada, Child)` unifies with `parent(ada, ben)` by binding `Child` to `ben`; it can also match another parent fact and produce another answer.
+
+Each reported set of bindings is a **solution**: an answer that makes the query succeed. In the SWI-Prolog prompt, enter `;` to request another solution. A query with no matching facts or rules fails. Answer order follows the clauses Prolog tries, so do not treat it as meaningful unless an exercise explicitly requires an order.
+
+Variables can appear in different argument positions, letting a query ask different questions. For example, `parent(ada, Child)` asks for Ada's children, while `parent(Parent, ben)` asks who Ben's parent is. Which directions work depends on how the predicate is defined.
+
+These examples use standard Prolog clause and query syntax supported by SWI-Prolog; no SWI-specific predicate is required here.
