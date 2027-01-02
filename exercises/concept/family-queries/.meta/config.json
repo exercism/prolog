@@ -6,6 +6,5 @@
     "exemplar": [".meta/family_queries.exemplar.pl"]
   },
   "blurb": "Use family facts and a rule to discover relationships with Prolog queries.",
-  "source": "A small relational exercise about family relationships",
-  "source_url": "https://www.metalevel.at/prolog"
+  "source": "Original exercise created for the Prolog track"
 }
